@@ -43,9 +43,28 @@ class Checker:
         plt.show()
 
 class Circle:
-    def __init__(self):
-        None
+    def __init__(self, resolution: int, radius: int, position: tuple):
+        self.resolution = resolution
+        self.radius = radius
+        self.position = position
+        self.output = None
+
     def draw(self):
-        None
+        black_square = np.arange(self.resolution)
+
+        X, Y = np.meshgrid(black_square, black_square)
+
+        X_radius = X - self.position[0]
+        Y_radius = Y - self.position[1]
+
+        circle = np.sqrt(X_radius**2 + Y_radius**2) <= self.radius
+        self.output = circle
+
+        return self.output.copy()
+
     def show(self):
-        None
+        if self.output is None:
+            raise ValueError("Error: the checker was not draw correctly")
+        plt.imshow(self.output, cmap="gray")
+        plt.axis("off")
+        plt.show()
