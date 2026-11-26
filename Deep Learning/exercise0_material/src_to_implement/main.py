@@ -16,13 +16,14 @@ def main():
     # spectrum.draw()
     # spectrum.show()
 
-    generator = ImageGenerator(file_path='./exercise_data/', label_path='./Labels.json', batch_size = 50, image_size = [32,32,3])
-    generator.next()
-    print(generator.current_epoch())
-    generator.next()
-    print(generator.current_epoch())
-    generator.next()
-    print(generator.current_epoch())
+    generator = ImageGenerator(file_path='./exercise_data/', label_path='./Labels.json', batch_size = 12, image_size = [32,32,3])
+    # generator.next()
+    # print(generator.current_epoch())
+    # generator.next()
+    # print(generator.current_epoch())
+    # generator.next()
+    # print(generator.current_epoch())
+    generator.show()
 
 if __name__=="__main__":
     main()

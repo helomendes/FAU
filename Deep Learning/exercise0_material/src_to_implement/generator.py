@@ -3,7 +3,6 @@ import random
 import glob
 import re
 import json
-import scipy.misc
 import numpy as np
 import matplotlib.pyplot as plt
 import skimage
@@ -113,7 +112,7 @@ class ImageGenerator:
     def class_name(self, x):
         # This function returns the class name for a specific input
         #TODO: implement class name function
-        return self.label[x]
+        return self.class_dict[x]
 
     def show(self):
         # In order to verify that the generator creates batches as required, this functions calls next to get a
@@ -130,7 +129,7 @@ class ImageGenerator:
         for idx in range(len(batch[0])):
             ax = fig.add_subplot(lines, columns, idx+1)
             ax.imshow(batch[0][idx])
-            ax.set_title(f"{batch[1][idx]}")
+            ax.set_title(f"{self.class_name(batch[1][idx])}")
             ax.axis("off")
 
         plt.tight_layout()

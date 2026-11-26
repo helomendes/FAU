@@ -83,7 +83,6 @@ class Spectrum:
         R = X
 
         spectrum = np.stack([R, G, B], axis=2)
-        print(spectrum.shape)
         self.output = spectrum
 
         return self.output.copy()
