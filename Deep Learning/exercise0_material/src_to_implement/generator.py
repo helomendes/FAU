@@ -1,8 +1,11 @@
 import os.path
+import glob
+import re
 import json
 import scipy.misc
 import numpy as np
 import matplotlib.pyplot as plt
+import skimage
 
 # In this exercise task you will implement an image generator. Generator objects in python are defined as having a next function.
 # This next function returns the next generated object. In our case it returns the input of a neural network each time it gets called.
@@ -22,14 +25,56 @@ class ImageGenerator:
                            7: 'horse', 8: 'ship', 9: 'truck'}
         #TODO: implement constructor
 
+        if isinstance(file_path, str): self.file_path = file_path
+        else: raise TypeError()
+
+        self.image_list = sorted(glob.glob(f"{self.file_path}/*.npy"))
+        self.image_total = len(self.image_list)
+
+        if isinstance(label_path, str): self.label_path = label_path
+        else: raise TypeError()
+
+        with open(self.label_path, "r", encoding="utf-8") as label_json:
+            self.label = json.load(label_json)
+
+        if not isinstance(batch_size, int): raise TypeError()
+        if batch_size > 0 : self.batch_size = batch_size
+        else: raise ValueError()
+
+        self.batches = self.image_total // self.batch_size
+        self.batch_idx = 0
+
+        self.image_size = image_size
+        self.rotation = rotation
+        self.mirroring = mirroring
+        self.shuffle = shuffle
+
     def next(self):
         # This function creates a batch of images and corresponding labels and returns them.
         # In this context a "batch" of images just means a bunch, say 10 images that are forwarded at once.
         # Note that your amount of total data might not be divisible without remainder with the batch_size.
         # Think about how to handle such cases
         #TODO: implement next method
-        pass
-        #return images, labels
+        first_idx = self.batch_idx * self.batch_size
+        second_idx = first_idx + self.batch_size
+        if second_idx < self.image_total:
+            batch = self.image_list[first_idx : second_idx]
+            self.batch_idx += 1
+        else:
+            second_idx = self.batch_size - (self.image_total - first_idx)
+            batch = self.image_list[first_idx :] + self.image_list[: second_idx]
+            self.batch_idx = 0
+
+        loaded_imgs = [np.load(file_name) for file_name in batch]
+        resized_imgs = [skimage.transform.resize(img, self.image_size) for img in loaded_imgs]
+
+        dict_keys = [file_name.split('/')[-1].split('.')[0] for file_name in batch]
+        img_labels = [self.label[key] for key in dict_keys]
+
+        images = np.array(resized_imgs)
+        labels = np.array(img_labels)
+
+        return images, labels
 
     def augment(self,img):
         # this function takes a single image as an input and performs a random transformation
