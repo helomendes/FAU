@@ -68,3 +68,29 @@ class Circle:
         plt.imshow(self.output, cmap="gray")
         plt.axis("off")
         plt.show()
+
+class Spectrum:
+    def __init__(self, resolution: int):
+        self.resolution = resolution
+        self.output = None
+
+    def draw(self):
+        canvas = np.linspace(0, 1, self.resolution)
+
+        X, Y = np.meshgrid(canvas, canvas)
+        B = 1-X
+        G = Y
+        R = X
+
+        spectrum = np.stack([R, G, B], axis=2)
+        print(spectrum.shape)
+        self.output = spectrum
+
+        return self.output.copy()
+
+    def show(self):
+        if self.output is None:
+            raise ValueError("Error: the checker was not draw correctly")
+        plt.imshow(self.output)
+        plt.axis("off")
+        plt.show()
