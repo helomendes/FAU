@@ -12,18 +12,18 @@ def main():
     # circle.draw()
     # circle.show()
 
-    # spectrum = Spectrum(10)
-    # spectrum.draw()
-    # spectrum.show()
+    spectrum = Spectrum(10)
+    spectrum.draw()
+    spectrum.show()
 
-    generator = ImageGenerator(file_path='./exercise_data/', label_path='./Labels.json', batch_size = 12, image_size = [32,32,3])
+    # generator = ImageGenerator(file_path='./exercise_data/', label_path='./Labels.json', batch_size = 12, image_size = [32,32,3])
     # generator.next()
     # print(generator.current_epoch())
     # generator.next()
     # print(generator.current_epoch())
     # generator.next()
     # print(generator.current_epoch())
-    generator.show()
+    # generator.show()
 
 if __name__=="__main__":
     main()
